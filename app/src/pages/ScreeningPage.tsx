@@ -1,5 +1,4 @@
 import { Fragment } from 'react';
-import { CTABand } from '@/components/sections/CTABand';
 import { Reveal } from '@/components/common/Reveal';
 import { Icon } from '@/components/common/Icon';
 import { site } from '@/config/site.config';
@@ -358,7 +357,6 @@ export function ScreeningPage() {
         </div>
       </section>
 
-      <CTABand/>
     </>
   );
 }

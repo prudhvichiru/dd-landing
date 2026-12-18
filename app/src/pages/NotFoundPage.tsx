@@ -14,7 +14,6 @@ export function NotFoundPage() {
           <Button href="#home" variant="aqua">
             Go to home <Icon name="i-arrow" className="w-4 h-4" />
           </Button>
-          <Button href="#contact" variant="ghost">Contact us</Button>
         </div>
       </div>
     </section>

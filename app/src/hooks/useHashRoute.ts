@@ -7,8 +7,10 @@ export function useHashRoute(): string {
   );
   useEffect(() => {
     const onChange = () => {
-      setHash(window.location.hash || '#home');
-      window.scrollTo(0, 0);
+      const h = window.location.hash || '#home';
+      setHash(h);
+      // Don't scroll to top for sub-routes (e.g. #register-patient) — the page handles its own scroll
+      if (!h.startsWith('#register-')) window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', onChange);
     return () => window.removeEventListener('hashchange', onChange);

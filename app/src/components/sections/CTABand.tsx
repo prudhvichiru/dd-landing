@@ -14,7 +14,7 @@ export function CTABand({
   body = 'Join the waitlist or register your interest today. Our clinical team will be in touch when services become available in your area.',
   primaryLabel = 'Register Interest',
   primaryHref = '#register',
-  secondaryLabel = 'Contact Us',
+  secondaryLabel,
   secondaryHref = '#contact',
 }: Props) {
   return (
@@ -24,7 +24,7 @@ export function CTABand({
         <p className="text-white/70 text-sm leading-relaxed mb-6 max-w-md mx-auto">{body}</p>
         <div className="flex flex-wrap justify-center gap-3">
           <Button href={primaryHref} variant="aqua">{primaryLabel}</Button>
-          <Button href={secondaryHref} variant="ghost">{secondaryLabel}</Button>
+          {secondaryLabel && <Button href={secondaryHref} variant="ghost">{secondaryLabel}</Button>}
         </div>
       </div>
     </section>

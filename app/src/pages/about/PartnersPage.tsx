@@ -89,7 +89,6 @@ export function PartnersPage() {
           <h2>Help us build a coordinated pathway for Australians living with dementia.</h2>
           <div className="btns">
             <a className="btn btn-aqua" href="#register-research">Become a partner <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
-            <a className="btn btn-ghost" href="#contact">Contact us</a>
           </div>
         </div>
       </section>

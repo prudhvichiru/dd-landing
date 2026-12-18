@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import type { FormEvent } from 'react';
 import { Reveal } from '@/components/common/Reveal';
 import { Button } from '@/components/common/Button';
@@ -265,11 +265,11 @@ export function RegisterPage({ category }: Props) {
   const active = CATS.find(c => c.key === category) ?? CATS[0];
   const endpoint = site.forms?.endpoint ?? null;
 
-  // Scroll to form section when category changes (skip on initial mount)
-  const mounted = useRef(false);
+  // Scroll to form when a category is specified (direct link or card click)
   useEffect(() => {
-    if (!mounted.current) { mounted.current = true; return; }
-    document.getElementById('reg-form-sec')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!category) return;
+    const el = document.getElementById('reg-form-sec');
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   }, [category]);
 
   return (

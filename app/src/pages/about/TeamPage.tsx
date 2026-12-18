@@ -81,7 +81,6 @@ export function TeamPage() {
           <h2>Help build a better pathway for people living with dementia.</h2>
           <div className="btns">
             <a className="btn btn-aqua" href="#register">Register your interest <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
-            <a className="btn btn-ghost" href="#contact">Contact us</a>
           </div>
         </div>
       </section>

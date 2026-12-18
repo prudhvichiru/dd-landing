@@ -464,7 +464,6 @@ export function ConferencePage() {
                 <Button href="#register-conference" variant="aqua">
                   Register interest <Icon name="i-arrow" className="w-4 h-4"/>
                 </Button>
-                <Button href="#contact" variant="ghost">Contact us</Button>
               </div>
             </div>
           </Reveal>

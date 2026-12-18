@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 
 interface Props {
   currentGroup: string;
@@ -26,9 +26,21 @@ export function Header({ currentGroup }: Props) {
   const support = useDropdown();
   const resources = useDropdown();
 
+  // Lock body scroll when mobile nav is open
+  useEffect(() => {
+    document.body.style.overflow = navOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [navOpen]);
+
+  // Close nav on route change
+  useEffect(() => { setNavOpen(false); }, [currentGroup]);
+
+  const closeNav = useCallback(() => setNavOpen(false), []);
+
   const isActive = (group: string) => currentGroup === group;
 
   return (
+    <>
     <header className="hdr">
       <div className="wrap">
         {/* Logo */}
@@ -49,8 +61,10 @@ export function Header({ currentGroup }: Props) {
           </svg>
           <span>Menu</span>
         </button>
+      </div>
+    </header>
 
-        {/* Navigation */}
+        {/* Navigation — sibling of header to avoid backdrop-filter containing block bug */}
         <nav className={`nav${navOpen ? ' open' : ''}`} id="nav" aria-label="Main">
           <ul>
             {/* Home */}
@@ -58,6 +72,7 @@ export function Header({ currentGroup }: Props) {
               <a
                 href="#home"
                 aria-current={isActive('home') ? 'page' : undefined}
+                onClick={closeNav}
               >
                 Home
               </a>
@@ -106,6 +121,7 @@ export function Header({ currentGroup }: Props) {
               <a
                 href="#technology"
                 aria-current={isActive('technology') ? 'page' : undefined}
+                onClick={closeNav}
               >
                 Our Technology
               </a>
@@ -194,13 +210,13 @@ export function Header({ currentGroup }: Props) {
                 className="cta-nav"
                 href="#register"
                 aria-current={isActive('register') ? 'page' : undefined}
+                onClick={closeNav}
               >
                 Register Your Interest
               </a>
             </li>
           </ul>
         </nav>
-      </div>
-    </header>
+    </>
   );
 }

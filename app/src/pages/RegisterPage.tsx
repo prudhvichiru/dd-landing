@@ -70,7 +70,7 @@ const CATS: Cat[] = [
     icon: 'i-home',
     desc: 'Register your interest in partnering with us for your residents.',
     fields: [
-      { id: 'name',         name: 'name',         label: "Contact person's name",                           type: 'text',     required: true, ac: 'name'  },
+      { id: 'name',         name: 'name',         label: 'Full name',                                       type: 'text',     required: true, ac: 'name'  },
       { id: 'email',        name: 'email',        label: 'Work email address',                              type: 'email',    required: true, ac: 'email' },
       { id: 'phone',        name: 'phone',        label: 'Phone number',                                    type: 'tel',      ac: 'tel'  },
       { id: 'facility',     name: 'facility',     label: 'Facility name',                                   type: 'text',     required: true },
